@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { USER_COOKIE } from "@/lib/native-auth";
+import { ADMIN_COOKIE } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// 原生多用户:退出登录(清会话 cookie)。
 export async function POST() {
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(USER_COOKIE, "", { path: "/", maxAge: 0 });
+  res.cookies.set(ADMIN_COOKIE, "", { path: "/", maxAge: 0 });
   return res;
 }

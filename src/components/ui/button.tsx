@@ -11,19 +11,19 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // 主 CTA = 靛蓝渐变药丸(走 --grad-acc,随强调色切换)。
+        // 主 CTA = Ultra 幻彩渐变药丸(走 --grad-acc 与 --on-acc,随主题切换)。
         primary:
-          "rounded-[11px] text-white font-semibold [background:var(--grad-acc)] shadow-btn hover:brightness-95 hover:shadow-btn-hover active:brightness-90 focus-visible:ring-[3px] focus-visible:ring-[color:var(--ring-focus,rgba(79,70,229,.14))] disabled:[background:var(--c-disabled-fill)] disabled:opacity-70 disabled:shadow-none disabled:brightness-100",
-        // 次级 = 白底描边(spec secondary)。
+          "rounded-[11px] text-[color:var(--on-acc,#ffffff)] font-semibold [background:var(--grad-acc)] shadow-btn hover:brightness-95 hover:shadow-btn-hover active:brightness-90 focus-visible:ring-[3px] focus-visible:ring-[color:var(--ring-focus,rgba(156,203,255,.22))] disabled:[background:var(--c-disabled-fill)] disabled:opacity-70 disabled:shadow-none disabled:brightness-100",
+        // 次级 = 描边卡片按钮(spec secondary)。
         secondary:
-          "rounded-[10px] text-c-text font-medium border border-c-border2 bg-c-card hover:bg-c-subtle2 hover:border-[#D2D5DD] active:bg-c-subtle focus-visible:ring-[3px] focus-visible:ring-[rgba(79,70,229,.12)] disabled:border-c-line disabled:bg-c-line disabled:text-c-text4",
+          "rounded-[10px] text-c-text font-medium border border-c-border2 bg-c-card hover:bg-c-subtle2 hover:border-[#D2D5DD] active:bg-c-subtle focus-visible:ring-[3px] focus-visible:ring-[color:var(--ring-focus,rgba(156,203,255,.18))] disabled:border-c-line disabled:bg-c-line disabled:text-c-text4",
         ghost:
           "rounded-[9px] text-c-text2 font-medium hover:text-c-text hover:bg-c-subtle active:bg-c-border disabled:text-c-text4",
         danger:
           "rounded-[9px] text-c-danger font-medium hover:bg-c-tint-r active:text-[#C2403F] disabled:opacity-45",
         // ── 旧别名(保持兼容,逐步迁移到上面 4 个) ──
         gradient:
-          "rounded-[11px] text-white font-semibold [background:var(--grad-acc)] shadow-btn hover:brightness-95 hover:shadow-btn-hover active:brightness-90 disabled:[background:var(--c-disabled-fill)] disabled:opacity-70 disabled:shadow-none",
+          "rounded-[11px] text-[color:var(--on-acc,#ffffff)] font-semibold [background:var(--grad-acc)] shadow-btn hover:brightness-95 hover:shadow-btn-hover active:brightness-90 disabled:[background:var(--c-disabled-fill)] disabled:opacity-70 disabled:shadow-none",
         outline:
           "rounded-[10px] text-c-text font-medium border border-c-border2 bg-c-card hover:bg-c-subtle2 active:bg-c-subtle",
         default:

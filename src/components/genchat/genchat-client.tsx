@@ -588,7 +588,7 @@ export function GenChatClient() {
                               {t("genchat.chipExport")}
                             </button>
                             <Link
-                              href="/canvas"
+                              href="/works"
                               className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                             >
                               {t("genchat.chipCanvas")}

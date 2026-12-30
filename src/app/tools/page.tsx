@@ -1,8 +1,8 @@
-import { CreateHubPage } from "@/components/create-hub-page";
+import { UltraTools } from "@/components/ultra/ultra-tools";
 import { BRAND } from "@/lib/brand";
 
-export const metadata = { title: `创作工具中心 — ${BRAND}` };
+export const metadata = { title: `AI Toolbox — ${BRAND}` };
 
 export default function ToolsPage() {
-  return <CreateHubPage />;
+  return <UltraTools />;
 }

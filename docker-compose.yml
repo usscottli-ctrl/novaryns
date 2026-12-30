@@ -1,7 +1,7 @@
-# Novaryns — one-command self-host: app + bundled Postgres + persistent volumes.
+# Novaryns Ultra Community — one-command self-host: app + bundled Postgres + persistent volumes.
 #   git clone https://github.com/usscottli-ctrl/novaryns && cd novaryns && docker compose up -d
-# Then open http://<server-ip> — the first-run wizard walks you through setup
-# (OpenAI API Key, optional Pro License Key, site name). No code edits needed.
+# Then open http://<server-ip> — the dark Ultra setup wizard walks you through setup
+# (API Key, optional Base URL, site name, admin password). No code edits needed.
 
 services:
   db:
@@ -25,8 +25,6 @@ services:
     image: ghcr.io/usscottli-ctrl/novaryns:latest
     restart: unless-stopped
     ports:
-      # 默认对外 80,浏览器直接 http://<服务器IP> 访问,无需记端口。
-      # 若 80 已被占用(如装了宝塔/nginx),设 HTTP_PORT=8080 后重跑即可。
       - "${HTTP_PORT:-80}:3000"
     environment:
       DATABASE_URL: postgres://novaryns:novaryns@db:5432/novaryns?sslmode=disable
@@ -34,18 +32,12 @@ services:
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       # 可选:自定义图片拉取代理地址(留空默认直连)
       IMAGE_FETCH_PROXY: ${IMAGE_FETCH_PROXY:-}
-      # 作品保留天数(页面提示 + 后台「存储治理」清理口径),默认 180
+      # 作品保留天数(默认 180)
       ARTWORK_KEEP_DAYS: ${ARTWORK_KEEP_DAYS:-180}
-      # AES key for encrypting stored API keys at rest.
-      # ⚠️ Set a long random value BEFORE first run and never change it afterwards.
       # 会话签名 + API Key 落库加密的密钥。install.sh 首装时自动生成随机值写进 .env;
       # ⚠️ 装好后别改:改了之前保存的 API Key 就解不开了。
       SETTINGS_SECRET: ${SETTINGS_SECRET:-change-me-to-a-long-random-string}
-      # Local disk media storage (no R2 needed). Mounted as a volume below.
       MEDIA_DIR: /data/media
-      # Optional: Pro license (or enter it in the first-run wizard instead)
-      # NOVARYNS_EDITION: pro
-      # PRO_LICENSE_KEY: NOVA-XXXX-XXXX-XXXX-XXXX
     volumes:
       - appdata:/data
     depends_on:

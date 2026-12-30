@@ -16,36 +16,34 @@
     --foreground: 223 14% 10%; /* #16181D */
     --card: 0 0% 100%;
     --card-foreground: 223 14% 10%;
-    --primary: 243 75% 59%; /* #4F46E5 indigo */
+    --primary: 222 18% 12%; /* #181c24 refined graphite */
     --primary-foreground: 0 0% 100%;
     --secondary: 220 16% 96%; /* #F4F5F7 填充 */
     --secondary-foreground: 223 14% 10%;
     --muted: 220 23% 97%; /* #F7F8FA */
     --muted-foreground: 220 8% 58%; /* #8A909C */
-    --accent: 243 75% 59%;
+    --accent: 222 18% 12%;
     --accent-foreground: 0 0% 100%;
     --border: 228 15% 94%; /* #ECEDF1 发丝边 */
     --input: 230 12% 90%; /* #E2E3E8 */
-    --ring: 243 75% 59%;
+    --ring: 222 18% 12%;
     --radius: 0.625rem; /* 控件 10px;卡片用 rounded-2xl=16 */
     --sb: 0 0% 0% / 0.18; /* 滚动条 thumb */
-    /* 原始 hex 辅助(组件/渐变/阴影/tint 直接用) */
-    --acc: #4f46e5;
-    --acc2: #6366f1;
-    --acc-tint: #eef0fe;
-    --acc-border: #d9dcfb;
-    --grad-acc: linear-gradient(180deg, #6366f1, #4f46e5);
+    /* 原始 hex 辅助(组件/渐变/阴影/tint 直接用) — 对齐 Ultra 旗舰版设计系统 */
+    --acc: #14171f;
+    --acc2: #2b3242;
+    --on-acc: #ffffff;
+    --acc-tint: #f1f2f5;
+    --acc-border: #d8dce3;
+    --grad-acc: linear-gradient(135deg, #2b3242, #14171f);
     --shadow-card: 0 1px 2px rgba(16, 18, 23, 0.04);
-    --shadow-btn: 0 8px 20px -7px rgba(79, 70, 229, 0.55);
-    --shadow-btn-hover: 0 10px 24px -7px rgba(79, 70, 229, 0.7);
+    --shadow-btn: 0 8px 20px -7px rgba(16, 18, 23, 0.35);
+    --shadow-btn-hover: 0 10px 24px -7px rgba(16, 18, 23, 0.5);
     --shadow-pop: 0 18px 44px -16px rgba(16, 18, 23, 0.42);
     --shadow-toast: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
-    --ring-focus: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    /* 图表系列色(后台访问统计的 PV/UV 折线)。
-       **刻意不跟 --acc 走强调色切换**:这一对是按色觉障碍(protan/deutan)分离度
-       与对白底 3:1 对比度校验过的组合(浅色 ΔE 32.1 / 深色 ΔE 32.2,均 ≥3:1);
-       跟着强调色变会让校验失效。默认强调色下 chart-1 正好等于 --acc。 */
-    --chart-1: #4f46e5;
+    --ring-focus: 0 0 0 3px rgba(20, 23, 31, 0.12);
+    /* 图表系列色 */
+    --chart-1: #5b8fd9;
     --chart-2: #c2620a;
     /* 设计系统原始 hex token(组件按名直接用,与上面 HSL token 并存) */
     --c-bg: #f6f7f9;
@@ -83,34 +81,37 @@
 
   /* 深色主题(toggle .dark on <html>) */
   .dark {
+    color-scheme: dark;
     --background: 220 13% 5%; /* #0A0B0D */
     --foreground: 228 15% 94%; /* #ECEDF1 */
     --card: 228 11% 9%; /* #141519 */
     --card-foreground: 228 15% 94%;
-    --primary: 239 84% 67%; /* #6366F1 暗背景下亮一档 */
-    --primary-foreground: 0 0% 100%;
+    --primary: 212 100% 81%; /* #9CCBFF Ultra 幻彩主色 */
+    --primary-foreground: 222 24% 8%; /* #10131A */
     --secondary: 230 9% 13%; /* #1D1E23 */
     --secondary-foreground: 228 15% 94%;
     --muted: 228 10% 10%; /* #17181C */
     --muted-foreground: 222 5% 54%; /* #82868F */
-    --accent: 239 84% 67%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 212 100% 81%;
+    --accent-foreground: 222 24% 8%;
     --border: 232 10% 16%; /* #26272E */
     --input: 233 8% 21%; /* #31323A */
-    --ring: 239 84% 67%;
+    --ring: 212 100% 81%;
     --sb: 0 0% 100% / 0.2;
-    --acc: #6366f1;
-    --acc2: #818cf8;
-    --acc-tint: #1e1b3a;
-    --acc-border: #312e5c;
-    --grad-acc: linear-gradient(180deg, #818cf8, #6366f1);
+    --acc: #9ccbff;
+    --acc2: #f5a3c7;
+    --on-acc: #10131a;
+    --acc-tint: rgba(156, 203, 255, 0.14);
+    --acc-border: rgba(156, 203, 255, 0.34);
+    --grad-acc: linear-gradient(90deg, #9ccbff, #f5a3c7);
+    --shadow-btn: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 8px 24px -6px rgba(156, 203, 255, 0.45);
+    --shadow-btn-hover: 0 0 0 1px rgba(255, 255, 255, 0.22) inset, 0 10px 28px -6px rgba(245, 163, 199, 0.45);
     --shadow-pop: 0 18px 44px -16px rgba(0, 0, 0, 0.6);
     --shadow-toast: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
-    --ring-focus: 0 0 0 3px rgba(99, 102, 241, 0.18);
-    /* 深色图表系列色:不是浅色值的机械翻转,是按深色卡面 #141519 重新校验过的一档
-       (浅色的 #c2620a 在深色底上亮度低于色带下限,必须提亮到 #d97706)。 */
-    --chart-1: #6366f1;
-    --chart-2: #d97706;
+    --ring-focus: 0 0 0 3px rgba(156, 203, 255, 0.22);
+    /* 深色图表系列色 */
+    --chart-1: #9ccbff;
+    --chart-2: #f5a3c7;
     /* 深色 hex token */
     --c-bg: #0a0b0d;
     --c-card: #141519;
@@ -126,8 +127,8 @@
     --c-text2: #a6aab4;
     --c-text3: #82868f;
     --c-text4: #6e7179;
-    --c-tint-b: color-mix(in srgb, #2e7cf6 16%, transparent);
-    --c-tint-v: color-mix(in srgb, #7c3aed 16%, transparent);
+    --c-tint-b: rgba(156, 203, 255, 0.14);
+    --c-tint-v: rgba(245, 163, 199, 0.14);
     --c-tint-a: color-mix(in srgb, #c2882e 16%, transparent);
     --c-tint-g: color-mix(in srgb, #1f9d57 16%, transparent);
     --c-tint-r: color-mix(in srgb, #e5484d 16%, transparent);
@@ -137,44 +138,46 @@
     --c-success-strong: #34cca4;
     --c-danger: #ff6168;
     --c-warn: #d9a648;
-    --c-blue: #4d92ff;
-    --c-violet: #9466f0;
+    --c-blue: #9ccbff;
+    --c-violet: #f5a3c7;
     --c-gold: #c5a35a;
     --c-disabled-fill: #2a2b32;
     --c-disabled-text: #4a4c54;
     --c-seg-inactive: #82868f;
   }
 
-  /* 强调色可切换(靛蓝默认 / 电光蓝 / 紫):运行时改 --acc 系列 */
+  /* 强调色可切换（默认幻彩流光，保留旧 data-accent 兼容） */
   [data-accent="blue"] {
-    --acc: #2e7cf6;
-    --acc2: #4d92ff;
-    --acc-tint: color-mix(in srgb, #2e7cf6 12%, #fff);
-    --acc-border: color-mix(in srgb, #2e7cf6 28%, #fff);
-    --grad-acc: linear-gradient(180deg, #4d92ff, #2e7cf6);
-    --shadow-btn: 0 8px 20px -7px rgba(46, 124, 246, 0.55);
-    --shadow-btn-hover: 0 10px 24px -7px rgba(46, 124, 246, 0.7);
-    --ring-focus: 0 0 0 3px rgba(46, 124, 246, 0.14);
+    --acc: #9ccbff;
+    --acc2: #f5a3c7;
+    --on-acc: #10131a;
+    --acc-tint: rgba(156, 203, 255, 0.14);
+    --acc-border: rgba(156, 203, 255, 0.34);
+    --grad-acc: linear-gradient(90deg, #9ccbff, #f5a3c7);
+    --shadow-btn: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 8px 24px -6px rgba(156, 203, 255, 0.45);
+    --shadow-btn-hover: 0 0 0 1px rgba(255, 255, 255, 0.22) inset, 0 10px 28px -6px rgba(245, 163, 199, 0.45);
+    --ring-focus: 0 0 0 3px rgba(156, 203, 255, 0.22);
   }
   [data-accent="violet"] {
-    --acc: #7c3aed;
-    --acc2: #9466f0;
-    --acc-tint: color-mix(in srgb, #7c3aed 12%, #fff);
-    --acc-border: color-mix(in srgb, #7c3aed 28%, #fff);
-    --grad-acc: linear-gradient(180deg, #9466f0, #7c3aed);
-    --shadow-btn: 0 8px 20px -7px rgba(124, 58, 237, 0.55);
-    --shadow-btn-hover: 0 10px 24px -7px rgba(124, 58, 237, 0.7);
-    --ring-focus: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    --acc: #b79cff;
+    --acc2: #6fa8ff;
+    --on-acc: #140a2e;
+    --acc-tint: rgba(183, 156, 255, 0.14);
+    --acc-border: rgba(183, 156, 255, 0.34);
+    --grad-acc: linear-gradient(90deg, #b79cff, #6fa8ff);
+    --shadow-btn: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 8px 24px -6px rgba(183, 156, 255, 0.45);
+    --shadow-btn-hover: 0 0 0 1px rgba(255, 255, 255, 0.22) inset, 0 10px 28px -6px rgba(111, 168, 255, 0.45);
+    --ring-focus: 0 0 0 3px rgba(183, 156, 255, 0.22);
   }
   .dark[data-accent="blue"],
   [data-accent="blue"] .dark {
-    --acc-tint: color-mix(in srgb, #2e7cf6 20%, #0a0b0d);
-    --acc-border: color-mix(in srgb, #2e7cf6 36%, #0a0b0d);
+    --acc-tint: rgba(156, 203, 255, 0.14);
+    --acc-border: rgba(156, 203, 255, 0.34);
   }
   .dark[data-accent="violet"],
   [data-accent="violet"] .dark {
-    --acc-tint: color-mix(in srgb, #7c3aed 20%, #0a0b0d);
-    --acc-border: color-mix(in srgb, #7c3aed 36%, #0a0b0d);
+    --acc-tint: rgba(183, 156, 255, 0.14);
+    --acc-border: rgba(183, 156, 255, 0.34);
   }
 
   * {
@@ -226,17 +229,17 @@
     color: hsl(var(--accent));
   }
 
-  /* 柔和靛蓝光晕,用于 hero / auth 背景。 */
+  /* 柔和幻彩光晕,用于 hero / auth 背景。 */
   .bg-aurora {
     background:
       radial-gradient(
         44rem 30rem at 0% 0%,
-        rgba(99, 102, 241, 0.14),
+        rgba(156, 203, 255, 0.14),
         transparent 60%
       ),
       radial-gradient(
         26rem 22rem at 14% 10%,
-        rgba(79, 70, 229, 0.08),
+        rgba(245, 163, 199, 0.1),
         transparent 62%
       );
   }
@@ -261,16 +264,16 @@
       0 24px 80px -28px rgba(16, 20, 23, 0.12);
   }
 
-  /* 高亮强调(如推荐档),靛蓝。 */
+  /* 高亮强调(如推荐档),幻彩流光。 */
   .glow {
     box-shadow:
-      0 0 0 1px rgba(79, 70, 229, 0.25),
-      0 24px 60px -22px rgba(79, 70, 229, 0.32);
+      0 0 0 1px rgba(156, 203, 255, 0.28),
+      0 24px 60px -22px rgba(245, 163, 199, 0.26);
   }
 
-  /* 深色特性 / CTA 模块:墨黑 → 靛蓝。 */
+  /* 深色特性 / CTA 模块:曜石黑 → 幻彩微光。 */
   .bg-dark-module {
-    background: linear-gradient(135deg, #0a0b0d 0%, #1d1e23 45%, #312e5c 100%);
+    background: linear-gradient(135deg, #0d0f12 0%, #171a22 50%, #261e2b 100%);
   }
 
   /* 面板内部滚动条:细、圆、贴合站点(工具页左参数栏 / 记录栏内部滚动用)。 */
@@ -295,7 +298,7 @@
 }
 
 ::selection {
-  background: rgba(79, 70, 229, 0.2);
+  background: rgba(156, 203, 255, 0.26);
 }
 
 .scrollbar-thin::-webkit-scrollbar {
@@ -370,32 +373,32 @@
 .react-flow__edge.cw-dim .react-flow__edge-path { stroke: rgba(255,255,255,.1); opacity: 1; transition: opacity .25s ease; }
 /* 普通连线(对齐原型 rgba(255,255,255,.28) width 2) */
 .react-flow__edge .react-flow__edge-path { stroke: rgba(255,255,255,.28); stroke-width: 2; }
-/* 点亮的链路连线:蓝色彗星流光朝生成方向流动(对齐原型 cw-on/comet) */
+/* 点亮的链路连线:幻彩流光朝生成方向流动 */
 .react-flow__edge.cw-flow .react-flow__edge-path {
-  stroke: #86c1ff;
+  stroke: #9ccbff;
   stroke-width: 2.6;
-  filter: drop-shadow(0 0 7px rgba(78, 153, 255, .85));
+  filter: drop-shadow(0 0 7px rgba(156, 203, 255, .8));
   stroke-dasharray: 12 96;
   animation: cw-flow 1.5s linear infinite;
 }
 @keyframes cw-flow { to { stroke-dashoffset: -216; } }
-/* 拉线时的临时连线:蓝色实线带光(细线) */
+/* 拉线时的临时连线:幻彩实线带光(细线) */
 .react-flow__connection-path {
-  stroke: #5aa6ff; stroke-width: 2.6;
-  filter: drop-shadow(0 0 6px rgba(90, 166, 255, .95));
+  stroke: #9ccbff; stroke-width: 2.6;
+  filter: drop-shadow(0 0 6px rgba(245, 163, 199, .85));
 }
-/* ── 自定义彗星连线(CometEdge):对齐原型 cw-tail/body/head/spark ── */
+/* ── 自定义彗星连线(CometEdge):对齐 Ultra 幻彩流光 ── */
 .react-flow__edge path.cw-base { stroke: rgba(255,255,255,.28); stroke-width: 2; fill: none; }
 .react-flow__edge path.cw-dim2 { stroke: rgba(255,255,255,.1); }
 .react-flow__edge path.cw-on {
   stroke: rgba(220,236,255,.72); stroke-width: 2.4;
-  filter: drop-shadow(0 0 4px rgba(104,160,255,.6));
+  filter: drop-shadow(0 0 4px rgba(156,203,255,.55));
 }
 .react-flow__edge path.cw-comet { fill: none; stroke-linecap: round; animation: cflow 1.35s linear infinite; }
-.react-flow__edge path.cw-tail { stroke: #4e99ff; stroke-width: 1.5; stroke-dasharray: 24 76; opacity: .58; filter: drop-shadow(0 0 7px rgba(78,153,255,.75)); animation-delay: .18s; }
-.react-flow__edge path.cw-body { stroke: #86c1ff; stroke-width: 3.1; stroke-dasharray: 15 85; opacity: .9; filter: drop-shadow(0 0 8px rgba(134,193,255,.95)); animation-delay: .08s; }
-.react-flow__edge path.cw-head { stroke: #f5fbff; stroke-width: 5.2; stroke-dasharray: 6 94; filter: drop-shadow(0 0 11px rgba(218,240,255,1)); }
-.react-flow__edge path.cw-spark { stroke: #b9ddff; stroke-width: 2.2; stroke-dasharray: 4 96; opacity: .78; filter: drop-shadow(0 0 8px rgba(185,221,255,.9)); animation-delay: -.58s; }
+.react-flow__edge path.cw-tail { stroke: #f5a3c7; stroke-width: 1.5; stroke-dasharray: 24 76; opacity: .62; filter: drop-shadow(0 0 7px rgba(245,163,199,.7)); animation-delay: .18s; }
+.react-flow__edge path.cw-body { stroke: #9ccbff; stroke-width: 3.1; stroke-dasharray: 15 85; opacity: .92; filter: drop-shadow(0 0 8px rgba(156,203,255,.9)); animation-delay: .08s; }
+.react-flow__edge path.cw-head { stroke: #fffdf7; stroke-width: 5.2; stroke-dasharray: 6 94; filter: drop-shadow(0 0 11px rgba(255,214,120,.95)); }
+.react-flow__edge path.cw-spark { stroke: #ffd678; stroke-width: 2.2; stroke-dasharray: 4 96; opacity: .78; filter: drop-shadow(0 0 8px rgba(255,214,120,.85)); animation-delay: -.58s; }
 @keyframes cflow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 /* 鼠标放到连线上:整条线提亮 + 微光,提示"可点击剪断"(剪刀图标由 JS 跟随光标渲染) */
 .react-flow__edge { cursor: pointer; }
@@ -463,4 +466,46 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .nv-spin, .nv-skeleton, .nv-pulse, .nv-menu-up, .nv-menu-down, .nv-sheet { animation: none; }
+}
+
+/* ReactFlow controls dark-mode contrast fix (/agent & /canvas) */
+.dark .react-flow__controls {
+  background: #14161b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+}
+.dark .react-flow__controls-button {
+  background: #14161b !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #e6e8ec !important;
+  fill: #e6e8ec !important;
+}
+.dark .react-flow__controls-button:hover {
+  background: #1e222a !important;
+}
+.dark .react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+/* Deep-mode contrast guard: Ultra luminous aurora gradient buttons carry dark obsidian ink */
+.dark .bg-acc.text-white,
+.dark .bg-primary.text-white,
+.dark [class*="[background:var(--grad-acc)]"].text-white,
+.dark .text-white[class*="bg-acc"],
+.dark .text-white[class*="bg-primary"],
+.dark .text-white[class*="--grad-acc"] {
+  color: var(--on-acc, #10131a) !important;
+}
+.dark .bg-acc.text-white svg,
+.dark .bg-primary.text-white svg,
+.dark [class*="[background:var(--grad-acc)]"].text-white svg {
+  color: var(--on-acc, #10131a) !important;
+}
+
+/* Zero-specificity dark-mode baseline so unstyled native form controls never flash white */
+:where(.dark) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]), select, textarea) {
+  background-color: var(--c-card);
+  color: var(--c-text);
 }

@@ -6,14 +6,38 @@ import {
   type PromptTemplate,
 } from "@/lib/mock-data";
 import type { SessionUser, Invoice } from "@/lib/auth-context";
-import { provisionTenant, resumeTenant, provisionerConfigured } from "@/lib/provisioner";
-import { normalizeSubdomain, cloudDomainFor, parseCloudItemId } from "@/lib/cloud";
-import {
-  ANALYTICS_TZ,
-  type AnalyticsOverview,
-  type CountRow,
-  type DailyRow,
-} from "@/lib/analytics";
+// Community Edition: commercial cloud provisioning / relay / analytics stripped.
+const ANALYTICS_TZ = "Asia/Shanghai";
+type CountRow = { key: string; pv: number; uv: number };
+type DailyRow = { day: string; pv: number; uv: number };
+type AnalyticsOverview = {
+  days: number;
+  totals: { pv: number; uv: number; sessions: number };
+  prev: { pv: number; uv: number };
+  online: number;
+  daily: DailyRow[];
+  countries: CountRow[];
+  paths: CountRow[];
+  referrers: CountRow[];
+  devices: CountRow[];
+  browsers: CountRow[];
+  geoReady: boolean;
+};
+const provisionerConfigured = () => false;
+const normalizeSubdomain = (s: string) => s.trim().toLowerCase();
+const cloudDomainFor = (s: string) => s;
+const parseCloudItemId = (s: string): { sub: string; plan: { id: string; label: string; days: number; credits: number } } => ({
+  sub: s,
+  plan: { id: "yearly", label: "Yearly", days: 365, credits: 0 },
+});
+const provisionTenant = async (_opts: { name: string; email: string; site: string; credits: number }): Promise<{ ok: boolean; url?: string; adminPassword?: string; error?: string }> => ({
+  ok: false,
+  error: "Community edition does not include cloud provisioning",
+});
+const resumeTenant = async (_sub: string): Promise<{ ok: boolean; error?: string }> => ({
+  ok: false,
+  error: "Community edition does not include cloud provisioning",
+});
 
 // ---------------------------------------------------------------------------
 // Postgres persistence. Active only when DATABASE_URL is set; otherwise the
@@ -846,7 +870,7 @@ export async function claimCloudCode(
   await ensureSchema();
   const code = codeRaw.trim().toUpperCase();
   const email = emailRaw.trim().toLowerCase();
-  const { findCloudPlan, normalizeSubdomain, subdomainError } = await import("@/lib/cloud");
+  const findCloudPlan = (_id: string) => null as null | { id: string; label: string; credits: number }; const subdomainError = (_s: string) => "Community edition does not support cloud codes";
   const sub = normalizeSubdomain(subRaw);
 
   const fmtErr = subdomainError(sub);
@@ -1233,7 +1257,7 @@ export async function getOrCreateUser(
     const bonus = await getSignupBonus(); // 后台可配,默认 30;0=不赠送
     // 新人赠送同样是**从站点库存划拨**,库存不足就不送(而不是凭空产生)。
     // 这是四个发放入口之一,少堵一个站长就能绕过站点配额。
-    const { reserveIssue } = await import("@/lib/credit-issue");
+    const reserveIssue = async (_n: number) => ({ ok: true as const });
     const stock = bonus > 0 ? await reserveIssue(bonus) : { ok: true as const };
     if (bonus > 0 && stock.ok) {
       const d = new Date();
@@ -1859,13 +1883,7 @@ export async function fulfillOrder(
     // 事务外记账:用户买的积分计入「已发放」。**放事务外**是因为 relay 是外部 HTTP 服务,
     // 把它放进事务里会让数据库连接被网络往返卡住,失败还会连累已经成功的入账。
     // 记账失败不影响用户拿到积分(下次对账能发现差额)。
-    if (o.kind !== "pro" && o.kind !== "cloud" && o.kind !== "compute" && o.credits > 0) {
-      void import("@/lib/credit-issue")
-        .then((m) => m.reserveIssue(o.credits))
-        .catch(() => {});
-      // 邀请有奖:被邀请人第一次在线充值 → 给邀请人发首充奖励(幂等;兑换码/后台加分不走这里)
-      void rewardInviteRecharge(o.email).catch(() => {});
-    }
+    // Community edition: commercial credit-issue & invite rewards removed.
   } catch (e) {
     await client.query("ROLLBACK");
     throw e;
@@ -1897,7 +1915,7 @@ export async function ensureComputeTopupForOrder(
 ): Promise<{ ok: boolean; credits?: number; error?: string }> {
   await ensureSchema();
   const [packId, tokenId] = (itemId || "").split(":");
-  const { findComputePack } = await import("@/lib/cloud");
+  const findComputePack = (_id: string) => null as null | { credits: number };
   const pack = findComputePack(packId || "");
   if (!pack || !/^[0-9a-f]{16}$/.test(tokenId || "")) return { ok: false, error: "订单商品信息异常" };
 
@@ -1921,11 +1939,8 @@ export async function ensureComputeTopupForOrder(
   }
 
   try {
-    const { patchToken } = await import("@/lib/relay");
-    await patchToken(tokenId, { addQuota: pack.credits });
-    await getPool().query(
-      `UPDATE app_compute_topups SET status='applied', applied_at=now() WHERE order_id=$1`, [orderId]);
-    return { ok: true, credits: pack.credits };
+    void tokenId;
+    throw new Error("Community edition does not include relay compute top-ups");
   } catch (e) {
     const msg = e instanceof Error ? e.message : "充值失败";
     await getPool().query(
@@ -2143,7 +2158,7 @@ export async function ensureCloudTenantForOrder(
 
 async function sendCloudCredentialsEmail(email: string, sub: string, url: string, password: string): Promise<void> {
   if (!email || !url) return;
-  const { sendMail } = await import("@/lib/mailer");
+  const sendMail = async (_args: { to: string; subject: string; html: string }) => {};
   const html = `
     <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:520px">
       <h2 style="margin:0 0 12px">您的云端托管实例已开通</h2>
@@ -2177,13 +2192,7 @@ async function renewCloudTenant(
   // 找该租户的 managed 中转 token 加配额;失败只记日志,不阻断续费(后台可手工充)。
   if (renewCredits > 0) {
     try {
-      const { listTenants } = await import("@/lib/provisioner");
-      const { patchToken } = await import("@/lib/relay");
-      const reg = await listTenants();
-      const rec = (reg.tenants as { name?: string; relayToken?: string }[] | undefined)?.find(
-        (t) => t?.name === row.subdomain
-      );
-      if (rec?.relayToken) await patchToken(rec.relayToken, { addQuota: renewCredits });
+      void renewCredits; // Community edition: cloud tenant relay removed
     } catch (e) {
       console.error("[cloud] 续费补算力失败", row.subdomain, e instanceof Error ? e.message : e);
     }
@@ -2211,7 +2220,7 @@ export async function sweepExpiredCloudTenants(): Promise<{ suspended: string[];
        WHERE status='active' AND expires_at IS NOT NULL AND expires_at < now()`
   );
   if (!rows.length) return { suspended, errors };
-  const { deprovisionTenant } = await import("@/lib/provisioner");
+  const deprovisionTenant = async (_sub: string, _purge: boolean) => ({ ok: false, error: "Community edition" });
   for (const r of rows) {
     const res = await deprovisionTenant(r.subdomain, false).catch(() => ({ ok: false, error: "调用异常" }));
     if (res.ok) {
@@ -2250,7 +2259,7 @@ export async function sweepCloudExpiryReminders(days = 7): Promise<{ reminded: s
 
 async function sendCloudRenewalReminderEmail(email: string, sub: string, daysLeft: number, expiresAt: Date): Promise<void> {
   if (!email) return;
-  const { sendMail } = await import("@/lib/mailer");
+  const sendMail = async (_args: { to: string; subject: string; html: string }) => {};
   const dateStr = new Date(expiresAt).toLocaleDateString("zh-CN");
   const html = `
     <div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:520px">
@@ -2286,7 +2295,7 @@ export async function cloudTenantAdminAction(
   const row = rows[0];
   if (!row) return { ok: false, error: "租户不存在" };
   if (!provisionerConfigured()) return { ok: false, error: "开通服务未配置" };
-  const { deprovisionTenant, resumeTenant, setTenantDomains } = await import("@/lib/provisioner");
+  const deprovisionTenant = async (_sub: string, _purge: boolean) => ({ ok: false, error: "Community edition" }); const setTenantDomains = async (_sub: string, _d: string[]) => ({ ok: false, error: "Community edition", warnings: [] as string[] });
 
   if (action === "set-domain") {
     if (row.status !== "active") return { ok: false, error: "仅运行中的租户可绑定域名" };
@@ -2411,19 +2420,9 @@ export async function isBanned(
  * 2026-10-19 首个商业版客户实测踩到:开多用户后站长被积分卡住;
  * 单人模式下前端仍按余额拦截(开源版 30 分用完就卡死)也是同一处没统一口径。
  */
-export async function creditsExempt(emailRaw: string): Promise<boolean> {
-  const { supabaseEnabled } = await import("@/lib/auth-mode");
-  if (supabaseEnabled) return false;
-  const { multiUserEnabled, creditsMeteringOn } = await import("@/lib/native-auth");
-  if (await creditsMeteringOn()) return false;
-  if (!(await multiUserEnabled())) return true;
-  const email = emailRaw.toLowerCase();
-  if (email === "operator@novaryns.local") return true; // 管理员密码登录的站长(lib/operator)
-  try {
-    return (await getUserRole(email)) === "admin";
-  } catch {
-    return false;
-  }
+export async function creditsExempt(_emailRaw: string): Promise<boolean> {
+  // Community Edition is single-user self-hosted (BYOK): never block generations with credit balance.
+  return true;
 }
 
 export async function reserveCredits(
@@ -4180,7 +4179,7 @@ async function grantInviteCredits(
   days: number
 ): Promise<number> {
   if (amount <= 0) return 0;
-  const { reserveIssue } = await import("@/lib/credit-issue");
+  const reserveIssue = async (_n: number) => ({ ok: true as const });
   const stock = await reserveIssue(amount);
   if (!stock.ok) return 0;
   const d = new Date();

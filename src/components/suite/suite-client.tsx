@@ -658,7 +658,7 @@ export function SuiteClient({ mode = "suite" }: { mode?: "suite" | "aplus" } = {
               {dirLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
               {dirLoading
                 ? L("AI 正在看图构思方向…", "Thinking up directions…")
-                : L("AI 看图给 4 个设计方向(免费)", "Get 4 design directions (free)")}
+                : L("AI 看图给 4 个设计方向", "Get 4 design directions")}
             </button>
           ) : (
             <div className="space-y-1.5">
@@ -726,9 +726,6 @@ export function SuiteClient({ mode = "suite" }: { mode?: "suite" | "aplus" } = {
                 )}
               >
                 {r.label}
-                <span className="block text-[10.5px] font-normal opacity-70">
-                  {shotCount * resolutionCost(r.id, "medium", "gpt-image-2", "suite")} {L("积分", "credits")}
-                </span>
               </button>
             ))}
           </div>
@@ -748,18 +745,7 @@ export function SuiteClient({ mode = "suite" }: { mode?: "suite" | "aplus" } = {
                   : t("suite.outputDetail")}
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between">
-            <span className="text-muted-foreground">{t("suite.costLabel")}</span>
-            <span className="font-semibold text-primary">
-              {fmt(t("suite.creditsUnit"), { n: cost })}
-            </span>
-          </div>
         </div>
-        {ready && user && (
-          <p className="-mt-3 text-right text-xs text-muted-foreground">
-            {t("suite.balance")}: {remaining}
-          </p>
-        )}
 
         {error && (
           <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
@@ -783,8 +769,8 @@ export function SuiteClient({ mode = "suite" }: { mode?: "suite" | "aplus" } = {
             : loading
               ? fmt(t("suite.generating"), { done, total })
               : isAplus
-                ? L(`生成 A+（消耗 ${cost} 积分）`, `Generate A+ (${cost} credits)`)
-                : fmt(t("suite.genBtn"), { c: cost })}
+                ? L("生成 A+ 模块", "Generate A+ Modules")
+                : L("立即生成整套图", "Generate Full Suite")}
         </Button>
 
         <p className="text-xs leading-relaxed text-muted-foreground">
