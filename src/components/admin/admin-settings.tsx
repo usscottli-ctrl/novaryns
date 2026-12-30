@@ -1591,29 +1591,6 @@ export function AdminSettings({ localAdmin = false }: { localAdmin?: boolean }) 
         {/* 云端托管实例:托管算力余额 + 充值(managed 模式才渲染) */}
         <ComputeCard token={token} />
 
-        {/* 大陆服务器:模型接口地址配置帮助 */}
-        <div className="mb-5 rounded-xl border border-c-border2 bg-c-subtle2 p-4 text-[13px] leading-relaxed">
-          <p className="font-semibold text-c-text">
-            🇨🇳 大陆服务器:生图报「无法连接 AI 服务」怎么办
-          </p>
-          <p className="mt-1.5 text-c-text3">
-            大陆服务器直连不了 AI 模型,需要给模型配置一个可访问的接口地址才能生图。两种办法:
-          </p>
-          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-c-text3">
-            <li>
-              用一台海外服务器搭一个 OpenAI 兼容的接口,把地址填到运行环境变量{" "}
-              <code className="rounded bg-black/5 px-1 dark:bg-white/10">
-                OPENAI_BASE_URL
-              </code>
-              (compose 里加这行后 <code className="rounded bg-black/5 px-1 dark:bg-white/10">docker compose up -d</code> 重启)。
-            </li>
-            <li>
-              不想折腾:联系作者微信 <b className="text-c-text2">xingze063</b>,可付费代配 / 代部署。
-            </li>
-          </ul>
-          <p className="mt-1.5 text-c-text4">海外服务器一般直连即可,忽略本条。</p>
-        </div>
-
         {/* AI 模型接口地址:后台直接填,加密存储,即时生效(免改 compose / 免重启) */}
         <div className="mb-5 space-y-2 rounded-2xl border border-border bg-card p-6 card-shadow">
           <label className="flex items-center gap-2 text-sm font-semibold">
@@ -1621,8 +1598,8 @@ export function AdminSettings({ localAdmin = false }: { localAdmin?: boolean }) 
             AI 模型接口地址
           </label>
           <p className="text-xs text-muted-foreground">
-            大陆服务器把模型接口地址填这里,<b>保存后加密存储、即时生效(免改 compose、免重启)</b>。
-            留空 = 直连(海外默认)。
+            选填：填入任意 OpenAI 兼容接口地址（如 https://your-api.example.com/v1），
+            <b>保存后加密存储、即时生效（免改 compose、免重启）</b>。留空默认直连官方接口。
             {baseUrlSet && (
               <>
                 {" "}当前已配置:

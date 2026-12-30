@@ -30,9 +30,9 @@ services:
       - "${HTTP_PORT:-80}:3000"
     environment:
       DATABASE_URL: postgres://novaryns:novaryns@db:5432/novaryns?sslmode=disable
-      # 大陆服务器连不上 api.openai.com 时,设为任意 OpenAI 兼容中转地址即可。
+      # 可选:自定义 OpenAI 兼容接口地址(留空默认直连官方接口)
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
-      # 可选:第三方中转返回的是图片链接时,经此代取地址把图拉回(大陆服务器提速用)
+      # 可选:自定义图片拉取代理地址(留空默认直连)
       IMAGE_FETCH_PROXY: ${IMAGE_FETCH_PROXY:-}
       # 作品保留天数(页面提示 + 后台「存储治理」清理口径),默认 180
       ARTWORK_KEEP_DAYS: ${ARTWORK_KEEP_DAYS:-180}

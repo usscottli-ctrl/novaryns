@@ -56,7 +56,7 @@ const ZH: Txt = {
   finishHint: "以下配置会安全地保存到你的实例,无需改代码或环境变量。",
   apiKeyLabel: "OpenAI API Key",
   apiKeyPlaceholder: "粘贴你的 sk-... ",
-  apiKeyHelp: "不知道 API Key 怎么获取?可联系作者微信 xingze063,或付费由作者代为提供 / 配置。",
+  apiKeyHelp: "请填写你自己的 OpenAI 官方或 OpenAI 兼容服务商 API Key；如需自定义接口地址，配置完成后可在后台「接口与模型」填写。",
   licenseLabel: "License Key",
   licenseOptional: "选填 · Pro 授权",
   licensePlaceholder: "NOVA-XXXX-XXXX-XXXX-XXXX",
@@ -95,7 +95,7 @@ const EN: Txt = {
   apiKeyLabel: "OpenAI API Key",
   apiKeyPlaceholder: "Paste your sk-...",
   apiKeyHelp:
-    "Not sure how to get an API Key? Contact the author on WeChat xingze063, or pay the author to provide/configure one.",
+    "Enter your own OpenAI or OpenAI-compatible API Key. If you use a custom endpoint, you can set Base URL in Admin → API & Models after setup.",
   licenseLabel: "License Key",
   licenseOptional: "Optional · Pro license",
   licensePlaceholder: "NOVA-XXXX-XXXX-XXXX-XXXX",
@@ -129,8 +129,6 @@ const EN: Txt = {
   savedEnter: "I've saved it — enter admin",
   genericError: "Save failed, please try again.",
 };
-
-const WECHAT_ID = "xingze063";
 
 export function SetupClient({ brand }: { brand: string }) {
   const { locale } = useI18n();
@@ -205,9 +203,6 @@ export function SetupClient({ brand }: { brand: string }) {
       setBusy(false);
     }
   }
-
-  // 帮助文案里把微信号加粗渲染(zh/en 通用:按微信号切分前后两段)。
-  const [helpBefore, helpAfter] = t.apiKeyHelp.split(WECHAT_ID);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-c-bg px-4 py-10">
@@ -295,9 +290,7 @@ export function SetupClient({ brand }: { brand: string }) {
                   disabled={busy}
                 />
                 <p className="text-[12px] leading-relaxed text-c-text3">
-                  {helpBefore}
-                  <span className="font-semibold text-c-text2">{WECHAT_ID}</span>
-                  {helpAfter}
+                  {t.apiKeyHelp}
                 </p>
               </div>
 

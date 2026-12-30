@@ -171,7 +171,7 @@ curl -fsSL https://get.docker.com | bash && systemctl enable --now docker
 - **大陆服务器拉镜像慢/失败**:给 Docker 配镜像加速 —— `/etc/docker/daemon.json` 写入 `{"registry-mirrors":["https://docker.m.daocloud.io"]}` 后 `systemctl restart docker`。
 - **防火墙/安全组**:放行 `80` 端口(HTTP)——阿里云/腾讯云在控制台「安全组」加一条 80 规则即可,浏览器直接 `http://公网IP` 打开。若 80 已被占用(装了宝塔/nginx),用 `HTTP_PORT=8080 docker compose up -d` 换个端口。
 - **内存**:建议 ≥2GB;若镜像拉取失败触发本地构建,构建期需 ~2-4GB(小内存机器可先加 swap)。
-- **大陆服务器连不上模型**:见下方「中国大陆服务器部署」配置 `OPENAI_BASE_URL` 中转。
+- **模型接口与网络**:本程序支持 OpenAI 官方及任意 OpenAI 兼容接口（API Key 与接口地址均可自行配置）；模型接入与网络连通性请由部署者自行解决，项目方不提供中转服务器。
 
 ### 🚀 第 1 步:安装网站程序
 
@@ -188,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/usscottli-ctrl/novaryns/main/instal
 
 打开 **http://<你的服务器公网IP>**(本机测试用 `http://localhost`) — 首启配置向导会引导你填入 OpenAI API Key(必填)、管理员密码(用于登录后台)、Pro License Key(选填)与站点名称,填完即用,**无需改任何代码或配置文件**。默认监听 **80 端口**,记得在云厂商安全组放行 80。
 
-> 不知道 API Key 怎么获取?可联系作者微信 **xingze063**,或付费由作者代为提供 / 配置。
+> 请自行准备 OpenAI 官方或任意 OpenAI 兼容服务商的 API Key（如需自定义接口地址，可在后台「接口与模型」或 `.env` 的 `OPENAI_BASE_URL` 中自行填写）。
 
 Compose 自带 Postgres 与持久化数据卷;生成的图片默认存本地磁盘(`/data/media`),配置 Cloudflare R2 后自动切对象存储。**改了源码想用自己的构建**:在项目目录跑 `docker compose up -d --build`。
 
@@ -216,25 +216,15 @@ docker run -d --name novaryns-caddy --restart always   --add-host host.docker.in
 
 之后用 `https://your-domain.com` 访问,证书自动签发与续期。
 
-### 🇨🇳 中国大陆服务器部署
+### 🔌 自定义模型接口（可选）
 
-大陆服务器**无法直连** `api.openai.com`。设置环境变量 `OPENAI_BASE_URL` 指向任意 **OpenAI 兼容中转 / 网关**即可(自建海外中转或第三方中转服务均可),全部生成接口自动生效:
-
-```bash
-# docker-compose.yml 的 environment 或 .env 中:
-OPENAI_BASE_URL=https://your-relay.example.com/v1
-```
-
-**自建海外中转(一条命令)**:有任意一台海外服务器即可。准备一个指向它的域名(没有域名可用免费的 `<服务器IP>.sslip.io`),在海外机上跑:
+程序默认直连 OpenAI 官方接口 `https://api.openai.com/v1`。如需接入第三方 OpenAI 兼容服务商或自建网关，可在后台「接口与模型」直接填写（加密存储、即时生效），或在 `.env` / `docker-compose.yml` 中设置：
 
 ```bash
-docker run -d --name openai-relay --restart always -p 80:80 -p 443:443 -v caddy_data:/data caddy:2 \
-  caddy reverse-proxy --from relay.yourdomain.com --to https://api.openai.com --change-host-header
+OPENAI_BASE_URL=https://your-api.example.com/v1
 ```
 
-证书自动签发。然后大陆实例填 `OPENAI_BASE_URL=https://relay.yourdomain.com/v1`,全部生成功能即通。
-
-没有海外服务器、不想折腾?两条现成路:**云端托管**(免部署,我们代管,大陆开箱即用)或联系作者微信 **xingze063** 付费代配。海外服务器部署无需此配置。
+> 项目方仅开源和维护程序本身，不提供中转服务器、API Key 或网络代理代配服务；模型接口与网络连通性请由部署者自行解决。
 
 ### 🌐 服务器推荐
 
@@ -242,7 +232,7 @@ docker run -d --name openai-relay --restart always -p 80:80 -p 443:443 -v caddy_
 
 👉 [雨云 RainYun](https://www.rainyun.com/MTE1OTc0Ng==_)
 
-**需备案(中国大陆)** — 大陆访问快,搭配上面的中转方案使用:
+**需备案(中国大陆)** — 大陆访问快（请自行确保所配模型接口网络可达）:
 
 👉 [阿里云](https://www.aliyun.com/minisite/goods?userCode=nzlr5f7z)
 
